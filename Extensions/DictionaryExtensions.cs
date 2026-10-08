@@ -12,6 +12,7 @@
 
             return dict[key];
         }
+
         public static bool TryAdd<TKey, TValue>(this Dictionary<TKey, TValue> dict, TKey key, Func<TValue> value) {
             if (!dict.ContainsKey(key)) {
                 dict.Add(key, value());
@@ -21,7 +22,13 @@
             return false;
         }
 
-        public static Dictionary<string, TValue> ToDictionary<TValue>(this IEnumerable<TValue> enumerable) where TValue : Object {
+        public static void RemoveInvalidKeys<TKey, TValue>(this Dictionary<TKey, TValue> dict) {
+            var invalidKeys = dict.Keys.Where(k => k is Object unityObject && !unityObject).ToList();
+            invalidKeys.ForEach(k => dict.Remove(k));
+        }
+
+        public static Dictionary<string, TValue> ToDictionary<TValue>(this IEnumerable<TValue> enumerable)
+            where TValue : Object {
             return enumerable.ToDictionary(x => x.name, x => x);
         }
     }
