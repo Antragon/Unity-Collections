@@ -1,5 +1,6 @@
 ﻿namespace Collections.Serialization {
     using System;
+    using System.Globalization;
     using Newtonsoft.Json;
     using UnityEngine;
 
@@ -12,12 +13,12 @@
                     var propertyName = reader.Value!.ToString();
                     reader.Read();
 
-                    switch (propertyName.ToLower()) {
+                    switch (propertyName.ToLowerInvariant()) {
                         case "x":
-                            x = Convert.ToSingle(reader.Value);
+                            x = Convert.ToSingle(reader.Value, CultureInfo.InvariantCulture);
                             break;
                         case "y":
-                            y = Convert.ToSingle(reader.Value);
+                            y = Convert.ToSingle(reader.Value, CultureInfo.InvariantCulture);
                             break;
                     }
                 } else if (reader.TokenType == JsonToken.EndObject) {
